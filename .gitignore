@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Virtual environments
+.venv/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Downloaded model artifacts
+artifacts/
+
+# Local files
+logs/
+test_files/
+Main-Resources/
+.ipynb_checkpoints/
+.DS_Store
+
+# Excluded files
+HEART_MURMUR_PyTorch.ipynb
+test_prediction.py
