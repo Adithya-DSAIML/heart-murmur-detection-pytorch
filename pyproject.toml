@@ -1,7 +1,7 @@
 [project]
 name = "heart-murmur-detection"
 version = "0.1.0"
-description = "Add your description here"
+description = "Heart Murmur Detection using PyTorch"
 readme = "README.md"
 authors = [
     { name = "Adithya Anand", email = "adithyanand2001@gmail.com" }
@@ -24,9 +24,5 @@ dependencies = [
     "uvicorn[standard]>=0.56.0",
 ]
 
-[project.scripts]
-heart-murmur-detection = "heart_murmur_detection:main"
-
-[build-system]
-requires = ["uv_build>=0.12.22,<0.13.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false
