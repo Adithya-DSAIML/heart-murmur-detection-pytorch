@@ -177,23 +177,6 @@ The mean and standard deviation are calculated independently for each MFCC coeff
 ```python
 mfcc_mean = X_train.mean(axis=(0, 2), keepdims=True)
 mfcc_std = X_train.std(axis=(0, 2), keepdims=True) + 1e-6
-```
-
-The normalized features are calculated as:
-
-\[
-X_{\text{normalized}} = \frac{X-\mu}{\sigma+\epsilon}
-\]
-
-Where:
-
-- \(\mu\) is the mean calculated from the training features.
-- \(\sigma\) is the standard deviation calculated from the training features.
-- \(\epsilon\) is a small constant added for numerical stability.
-
-The same training-derived statistics are applied to training, validation, and test features.
-
-The normalization values are saved in `normalization.npz` and reused during inference to ensure consistency between training and deployment.
 
 ## Dataset Splitting
 
