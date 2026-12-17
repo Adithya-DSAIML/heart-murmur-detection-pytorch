@@ -4,6 +4,8 @@ An end-to-end deep learning project for classifying heart sound recordings as **
 
 The project combines audio signal processing, MFCC feature extraction, deep learning, model evaluation, and an interactive application for making predictions from uploaded heart sound recordings.
 
+< [**Live Demo – Try the Application**](https://heart-murmur-detection-pytorch.streamlit.app/) >
+
 > **Disclaimer:** This project is intended for educational and research purposes only. It is not a clinically validated diagnostic system and must not be used to make medical decisions.
 
 ## Overview
@@ -87,8 +89,6 @@ The dataset contains fewer murmur recordings than non-murmur recordings. To addr
 
 ## Project Workflow
 
-The overall workflow consists of the following stages:
-
 1. Explore and inspect the heart sound recordings.
 2. Load and preprocess the audio.
 3. Apply low-pass filtering.
@@ -109,8 +109,6 @@ The model operates on extracted audio features rather than directly on raw wavef
 ### 1. Audio loading
 
 Audio recordings are loaded using Librosa.
-
-The preprocessing pipeline uses the following configuration:
 
 | Parameter | Value |
 |---|---:|
@@ -184,15 +182,14 @@ mfcc_std = X_train.std(axis=(0, 2), keepdims=True) + 1e-6
 The normalized features are calculated as:
 
 \[
-X_{\text{normalized}} =
-\frac{X-\mu}{\sigma+\epsilon}
+X_{\text{normalized}} = \frac{X-\mu}{\sigma+\epsilon}
 \]
 
 Where:
 
-- \(\mu\) represents the training mean.
-- \(\sigma\) represents the training standard deviation.
-- \(\epsilon\) is a small constant for numerical stability.
+- \(\mu\) is the mean calculated from the training features.
+- \(\sigma\) is the standard deviation calculated from the training features.
+- \(\epsilon\) is a small constant added for numerical stability.
 
 The same training-derived statistics are applied to training, validation, and test features.
 
@@ -382,7 +379,7 @@ The prediction rule is:
 \end{cases}
 \]
 
-Where \(\tau\) is the threshold selected using validation data.
+Here, \(\tau\) represents the classification threshold selected using validation data.
 
 ### Test results
 
@@ -471,6 +468,14 @@ The values above illustrate the output structure and are not a prediction for a 
 ## Application
 
 The project includes a Streamlit application and a FastAPI inference backend.
+
+### Live Demo
+
+Try the deployed application:
+
+[**Heart Murmur Detection – Live Streamlit App**](https://heart-murmur-detection-pytorch.streamlit.app/)
+
+The application is hosted on Streamlit Community Cloud. Its availability to everyone depends on the app's sharing setting. For unrestricted access, the app must be set to **public** in Streamlit Community Cloud.
 
 ### Streamlit application
 
@@ -608,7 +613,7 @@ uv run streamlit run app.py
 
 ## Deployment
 
-The Streamlit application is intended to be deployed using **Streamlit Community Cloud**.
+The Streamlit application is deployed using **Streamlit Community Cloud**.
 
 The model artifacts are hosted separately on Hugging Face, so the model checkpoint files do not need to be committed to the GitHub repository.
 
@@ -702,3 +707,11 @@ These are proposed improvements and should not be interpreted as completed funct
 - GitHub: [Adithya-DSAIML](https://github.com/Adithya-DSAIML)
 - LinkedIn: [Connect with me on LinkedIn](https://www.linkedin.com/in/adithyanand/)
 
+## Acknowledgements
+
+- Dataset: [Heartbeat Sound Dataset – Kaggle](https://www.kaggle.com/datasets/abdallahaboelkhair/heartbeat-sound)
+- Model artifacts: [Hugging Face – Iamokay/heartbeat-murmur-classifier](https://huggingface.co/Iamokay/heartbeat-murmur-classifier)
+- [PyTorch Documentation](https://pytorch.org/docs/stable/index.html)
+- [Librosa Documentation](https://librosa.org/doc/latest/index.html)
+- [Streamlit Documentation](https://docs.streamlit.io/)
+- [FastAPI Documentation](https://fastapi.tiangolo.com/)
