@@ -1,10 +1,12 @@
+
+
 # Heart Murmur Detection Using PyTorch
 
 An end-to-end deep learning project for classifying heart sound recordings as **murmur** or **non-murmur** using a 1D CNN-LSTM architecture built with PyTorch.
 
 The project combines audio signal processing, MFCC feature extraction, deep learning, model evaluation, and an interactive application for making predictions from uploaded heart sound recordings.
 
-< [**Live Demo – Try the Application**](https://heart-murmur-detection-pytorch.streamlit.app/) >
+[**Live Demo – Try the Application**](https://heart-murmur-detection-pytorch.streamlit.app/)
 
 > **Disclaimer:** This project is intended for educational and research purposes only. It is not a clinically validated diagnostic system and must not be used to make medical decisions.
 
@@ -177,6 +179,23 @@ The mean and standard deviation are calculated independently for each MFCC coeff
 ```python
 mfcc_mean = X_train.mean(axis=(0, 2), keepdims=True)
 mfcc_std = X_train.std(axis=(0, 2), keepdims=True) + 1e-6
+```
+
+The normalized features are calculated as:
+
+$$
+X_{\text{normalized}} = \frac{X-\mu}{\sigma+\epsilon}
+$$
+
+Where:
+
+- $\mu$ is the mean calculated from the training features.
+- $\sigma$ is the standard deviation calculated from the training features.
+- $\epsilon$ is a small constant added for numerical stability.
+
+The same training-derived statistics are applied to training, validation, and test features.
+
+The normalization values are saved in `normalization.npz` and reused during inference to ensure consistency between training and deployment.
 
 ## Dataset Splitting
 
@@ -354,15 +373,15 @@ The resulting threshold is applied to the murmur probability during test evaluat
 
 The prediction rule is:
 
-\[
+$$
 \hat{y} =
 \begin{cases}
 1, & P(\text{murmur}) \geq \tau \\
 0, & P(\text{murmur}) < \tau
 \end{cases}
-\]
+$$
 
-Here, \(\tau\) represents the classification threshold selected using validation data.
+Here, $\tau$ represents the classification threshold selected using validation data.
 
 ### Test results
 
@@ -698,3 +717,4 @@ These are proposed improvements and should not be interpreted as completed funct
 - [Librosa Documentation](https://librosa.org/doc/latest/index.html)
 - [Streamlit Documentation](https://docs.streamlit.io/)
 - [FastAPI Documentation](https://fastapi.tiangolo.com/)
+
